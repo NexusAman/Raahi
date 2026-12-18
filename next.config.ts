@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
         hostname: "plus.unsplash.com",
         pathname: "/premium_photo-1675975678457-d70708bf77c8",
       },
+      {
+        protocol: "https",
+        hostname: "assets.aceternity.com",
+        pathname: "/macbook.png",
+      },
     ],
   },
   experimental: {
