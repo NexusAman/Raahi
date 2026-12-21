@@ -1,4 +1,7 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
+import { useUser } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,6 +21,8 @@ const menuOptions = [
 ];
 
 const Header = () => {
+  const { isLoaded, isSignedIn } = useUser();
+
   return (
     <div className="flex justify-between items-center p-4">
       {/* Logo */}
@@ -29,12 +34,29 @@ const Header = () => {
       <div className="flex gap-8 items-center">
         {menuOptions.map((menu) => (
           <Link key={menu.path} href={menu.path}>
-            <h2 className="text-lg hover:scale-105 transition-all hover:text-primary">{menu.name}</h2>
+            <h2 className="text-lg hover:scale-105 transition-all hover:text-primary">
+              {menu.name}
+            </h2>
           </Link>
         ))}
       </div>
-      {/* Get Started Button */}
-      <Button size={"lg"} className={'cursor-pointer'}>Get Started</Button>
+      {!isLoaded || isSignedIn ? (
+        <Button
+          size="lg"
+          nativeButton={false}
+          render={<Link href="/create-trip" />}
+        >
+          Create a trip
+        </Button>
+      ) : (
+        <Button
+          size="lg"
+          nativeButton={false}
+          render={<Link href="/sign-in" />}
+        >
+          Get Started
+        </Button>
+      )}
     </div>
   );
 };
